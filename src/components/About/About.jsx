@@ -41,13 +41,11 @@ function About() {
 
         {/* Two columns: photo on the left, text on the right */}
         <div className="about__grid">
-          {/* Left column: photo placeholder.
-              When you have a real photo, import it at the top and swap this div for:
-              <img className="about__photo" src={myPhoto} alt="Describe the photo here" />
-              (an <img> always needs an alt, it's what screen readers read) */}
-          <div className="about__photo" aria-hidden="true">
-            <span className="about__photo-label">photo</span>
-          </div>
+          {/* Left column: photo.
+              Files in the public folder are served from the site root, so no import is needed,
+              just src="/Louve.jpeg". An <img> always needs an alt (screen readers read it).
+              The CSS crops it to the 4/5 box, so the file itself doesn't have to be resized. */}
+          <img className="about__photo" src="/Louve.jpeg" alt="Artsiom Baranovich" />
 
           {/* Right column */}
           <div className="about__content">

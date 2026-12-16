@@ -41,7 +41,9 @@
   aspect-ratio: 4 / 5;
   border-radius: 28px;
   background: repeating-linear-gradient(45deg, #f0f0ee 0 12px, #e8e8e6 12px 24px);
-  object-fit: cover; /* used once this is a real <img> */
+  /* the photo fills the 4/5 box; extra height is cropped from the bottom, keeping the head */
+  object-fit: cover;
+  object-position: center top;
 }
 
 /* Small mono "photo" text (also used in the travel placeholders) */
