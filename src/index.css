@@ -1,0 +1,12 @@
+/* smooth scroll when clicking navbar anchor links (skipped if user prefers reduced motion) */
+@media (prefers-reduced-motion: no-preference) {
+  html {
+    scroll-behavior: smooth;
+  }
+}
+
+/* remove the browser's default white frame around the page */
+body {
+  margin: 0;
+  background: #fbfbfa;
+}

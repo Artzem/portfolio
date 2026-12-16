@@ -1,0 +1,237 @@
+@import url("https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&family=Geist+Mono:wght@400;500&display=swap");
+
+.experience {
+  scroll-margin-top: 72px;
+  background: #fbfbfa;
+  color: #1d1d1f;
+  font-family: "Geist", system-ui, sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+
+.experience *,
+.experience *::before,
+.experience *::after {
+  box-sizing: border-box;
+}
+
+.experience h1,
+.experience h2,
+.experience h3,
+.experience p,
+.experience ul {
+  margin: 0;
+}
+
+.experience ul {
+  list-style: none;
+  padding: 0;
+}
+
+/* Hero */
+
+.experience .experience-hero {
+  max-width: 1280px;
+  margin: 0 auto;
+  padding: 96px 64px 64px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+}
+
+.experience h1 {
+  font-size: clamp(48px, 8vw, 72px);
+  font-weight: 600;
+  letter-spacing: -0.045em;
+  line-height: 1.02;
+}
+
+.experience .subline {
+  margin-top: 20px;
+  font-size: 21px;
+  line-height: 1.45;
+  color: #6e6e73;
+}
+
+.experience .subline span {
+  display: block;
+}
+
+.experience .actions {
+  margin-top: 32px;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: center;
+  gap: 16px 28px;
+}
+
+.experience .links {
+  display: flex;
+  gap: 24px;
+}
+
+.experience a {
+  display: inline-flex;
+  align-items: center;
+  color: #0066cc;
+  font-size: 15px;
+  font-weight: 500;
+  text-decoration: none;
+  transition: opacity 0.2s ease;
+}
+
+.experience a:hover {
+  opacity: 0.7;
+}
+
+.experience a:focus-visible {
+  outline: 2px solid #1d1d1f;
+  outline-offset: 4px;
+}
+
+.experience a.download {
+  padding: 12px 22px;
+  border-radius: 999px;
+  background: #1d1d1f;
+  color: #fff;
+}
+
+/* Cards */
+
+.experience .grid {
+  max-width: 1280px;
+  margin: 0 auto;
+  padding: 0 64px 64px;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  align-items: start;
+  gap: 16px;
+}
+
+.experience .card {
+  display: flex;
+  flex-direction: column;
+  gap: 26px;
+  padding: 36px;
+  border-radius: 28px;
+  background: #f0f0ee;
+}
+
+.experience .label {
+  font-size: 14px;
+  font-weight: 500;
+  color: #86868b;
+}
+
+/* Entries */
+
+.experience .entry-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 12px;
+}
+
+.experience .entry h3 {
+  font-size: 21px;
+  font-weight: 600;
+  letter-spacing: -0.025em;
+}
+
+.experience .date {
+  font-size: 13px;
+  color: #86868b;
+  white-space: nowrap;
+}
+
+.experience .sub {
+  margin-top: 4px;
+  font-size: 14px;
+  color: #86868b;
+}
+
+.experience .text {
+  margin-top: 8px;
+  font-size: 15px;
+  line-height: 1.5;
+  color: #6e6e73;
+}
+
+.experience .tags {
+  list-style: none;
+  margin: 8px 0 0;
+  padding: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.experience .tags li {
+  padding: 4px 10px;
+  border-radius: 999px;
+  background: #e7e7e4;
+  color: #55534e;
+  font-family: "Geist Mono", ui-monospace, monospace;
+  font-size: 12px;
+}
+
+/* Tech stack (dark card) */
+
+.experience .card--dark {
+  background: #1d1d1f;
+  color: #f5f5f7;
+}
+
+.experience .card--dark .label {
+  color: #a1a1a6;
+}
+
+.experience .group-label {
+  margin-bottom: 10px;
+  font-size: 13px;
+  font-weight: 500;
+  color: #a1a1a6;
+}
+
+.experience .chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.experience .chips li {
+  padding: 7px 14px;
+  border-radius: 999px;
+  background: #2a2a2c;
+  color: #f5f5f7;
+  font-size: 14px;
+}
+
+/* Responsive */
+
+@media (max-width: 899px) {
+  .experience .grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+@media (max-width: 767px) {
+  .experience .experience-hero {
+    padding: 64px 20px 48px;
+  }
+
+  .experience .grid {
+    padding: 0 20px 64px;
+  }
+
+  .experience a {
+    min-height: 44px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .experience a {
+    transition: none;
+  }
+}

@@ -1,0 +1,218 @@
+/* the whole section: background and side padding */
+.work {
+  box-sizing: border-box;
+  padding: 64px 64px 96px;
+  scroll-margin-top: 72px; /* stops the sticky navbar from covering the title */
+  background: #fbfbfa;
+  color: #1d1d1f;
+  font-family: "Geist", system-ui, sans-serif;
+}
+
+/* padding counts inside each element's size, not on top of it */
+.work * {
+  box-sizing: border-box;
+}
+
+.work__inner {
+  max-width: 1200px;
+  margin: 0 auto; /* centers it left-to-right */
+}
+
+.work__title {
+  margin: 0;
+  /* clamp(smallest, preferred, biggest): shrinks on small screens */
+  font-size: clamp(44px, 6vw, 72px);
+  font-weight: 600;
+  letter-spacing: -0.035em;
+  line-height: 1.05;
+}
+
+.work__lead {
+  max-width: 620px;
+  margin: 16px 0 48px;
+  font-size: 20px;
+  line-height: 1.45;
+  color: #6e6e73;
+}
+
+/* shared by the big card and the small cards */
+.work__featured,
+.work__card {
+  border-radius: 28px;
+  overflow: hidden; /* clips the screenshot to the card's rounded corners */
+  background: #f0f0ee;
+  color: #1d1d1f;
+  text-decoration: none;
+  transition: transform 0.25s ease;
+}
+
+.work__featured:hover,
+.work__card:hover {
+  transform: scale(1.02);
+}
+
+/* focus ring for keyboard users */
+.work__featured:focus-visible,
+.work__card:focus-visible {
+  outline: 2px solid #1d1d1f;
+  outline-offset: 4px;
+}
+
+/* big card: text about 40%, screenshot about 60% */
+.work__featured {
+  display: grid;
+  grid-template-columns: 5fr 7fr;
+  min-height: 420px;
+}
+
+.work__featured-text {
+  display: flex;
+  flex-direction: column;
+  justify-content: center; /* centers the text top-to-bottom */
+  padding: 48px;
+}
+
+.work__label {
+  font-size: 14px;
+  font-weight: 500;
+  color: #6e6e73;
+}
+
+.work__featured-title {
+  margin: 12px 0 0;
+  font-size: clamp(32px, 3.5vw, 44px); /* shrinks on narrower screens */
+  font-weight: 600;
+  letter-spacing: -0.035em;
+  line-height: 1.1;
+}
+
+.work__summary {
+  margin: 12px 0 20px;
+  font-size: 17px;
+  line-height: 1.5;
+  color: #6e6e73;
+}
+
+.work__link {
+  font-size: 15px;
+  font-weight: 500;
+  color: #0066cc;
+}
+
+/* two small cards side by side */
+.work__grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 14px;
+  margin-top: 14px;
+}
+
+.work__card {
+  display: flex;
+  flex-direction: column; /* stacks title, text, screenshot */
+  padding: 32px 32px 0; /* no bottom padding so the screenshot touches the edge */
+}
+
+.work__card--dark {
+  background: #1d1d1f;
+  color: #f5f5f7;
+}
+
+.work__card-title {
+  margin: 0;
+  font-size: 28px;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+}
+
+.work__card-text {
+  margin: 8px 0 28px;
+  font-size: 15px;
+  line-height: 1.5;
+  color: #6e6e73;
+}
+
+.work__card--dark .work__card-text {
+  color: #a1a1a6;
+}
+
+/* placeholder box with diagonal stripes */
+.work__shot {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  width: 100%;
+  object-fit: cover; /* only matters once this is a real <img> */
+  background: repeating-linear-gradient(
+    135deg,
+    #e8e8e6 0 10px,
+    #e0e0dd 10px 20px
+  );
+}
+
+.work__shot--featured {
+  /* gap above, flush with the card's right and bottom edges */
+  height: calc(100% - 48px); /* also makes a real <img> fill the space */
+  margin-top: 48px;
+  border-top-left-radius: 16px;
+}
+
+.work__shot--card {
+  flex: 1; /* fills whatever height is left in the card */
+  min-height: 220px;
+  border-radius: 16px 16px 0 0;
+}
+
+.work__card--dark .work__shot {
+  background: repeating-linear-gradient(
+    135deg,
+    #262628 0 10px,
+    #2b2b2d 10px 20px
+  );
+}
+
+.work__shot-label {
+  font-family: "Geist Mono", ui-monospace, monospace;
+  font-size: 13px;
+  color: #6e6e73;
+}
+
+.work__card--dark .work__shot-label {
+  color: #a1a1a6;
+}
+
+/* phones and small tablets: everything in one column */
+@media (max-width: 799px) {
+  .work {
+    padding: 64px 20px;
+  }
+
+  .work__featured,
+  .work__grid {
+    grid-template-columns: 1fr;
+  }
+
+  .work__featured-text {
+    padding: 32px;
+  }
+
+  .work__shot--featured {
+    height: auto;
+    min-height: 220px;
+    margin-top: 0;
+    border-radius: 16px 16px 0 0; /* now sits under the text */
+  }
+}
+
+/* users who turn off animations in their OS settings get no movement */
+@media (prefers-reduced-motion: reduce) {
+  .work__featured,
+  .work__card {
+    transition: none;
+  }
+
+  .work__featured:hover,
+  .work__card:hover {
+    transform: none;
+  }
+}

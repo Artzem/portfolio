@@ -1,0 +1,139 @@
+/* the whole section: fills the screen and holds the side padding */
+.hero {
+  box-sizing: border-box; /* padding counts inside the height, not on top of it */
+  display: flex;
+  align-items: center; /* centers the content top-to-bottom */
+  min-height: 100vh;
+  padding: 64px;
+  background: #fbfbfa;
+  color: #1d1d1f;
+  font-family: "Geist", system-ui, sans-serif;
+}
+
+/* two columns: 7 parts text, 5 parts portrait */
+.hero__inner {
+  display: grid;
+  grid-template-columns: 7fr 5fr;
+  align-items: center;
+  gap: 64px;
+  width: 100%;
+  max-width: 1200px;
+  margin: 0 auto; /* centers it left-to-right */
+}
+
+.hero__eyebrow {
+  margin: 0 0 16px;
+  font-size: 17px;
+  color: #6e6e73;
+}
+
+.hero__title {
+  margin: 0;
+  /* clamp(smallest, preferred, biggest): grows with the screen width */
+  font-size: clamp(80px, 7vw, 88px);
+  font-weight: 600;
+  letter-spacing: -0.045em;
+  line-height: 1.02;
+  text-wrap: balance; /* makes the lines similar lengths */
+}
+
+.hero__dim {
+  color: #86868b;
+}
+
+.hero__lead {
+  max-width: 620px;
+  margin: 28px 0 0;
+  font-size: 20px;
+  line-height: 1.45;
+  color: #6e6e73;
+}
+
+.hero__actions {
+  display: flex;
+  flex-wrap: wrap; /* lets the link drop to a new line if there's no room */
+  align-items: center;
+  gap: 28px;
+  margin-top: 32px;
+}
+
+/* shared by the button and the résumé link */
+.hero__button,
+.hero__link {
+  display: inline-flex;
+  align-items: center;
+  font-size: 16px;
+  font-weight: 500;
+  line-height: 20px; /* 20px text + 14px padding top and bottom = 48px tall */
+  text-decoration: none;
+  border-radius: 999px;
+}
+
+.hero__button {
+  padding: 14px 26px;
+  background: #1d1d1f;
+  color: #fff;
+  transition: opacity 0.2s ease;
+}
+
+.hero__button:hover {
+  opacity: 0.85;
+}
+
+.hero__link {
+  padding: 14px 0;
+  color: #1d1d1f;
+}
+
+/* focus ring for keyboard users */
+.hero__button:focus-visible,
+.hero__link:focus-visible {
+  outline: 2px solid #1d1d1f;
+  outline-offset: 4px;
+}
+
+/* placeholder box with diagonal stripes */
+.hero__portrait {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  width: 100%;
+  aspect-ratio: 4 /6; /* keeps the box taller than it is wide */
+  border-radius: 28px;
+  object-fit: cover; /* only matters once this is a real <img> */
+  background: repeating-linear-gradient(
+    45deg,
+    #f0f0ee 0 12px,
+    #e8e8e6 12px 24px
+  );
+}
+
+.hero__portrait-label {
+  font-family: "Geist Mono", ui-monospace, monospace;
+  font-size: 14px;
+  color: #6e6e73;
+}
+
+/* phones and small tablets: one column, text first */
+@media (max-width: 799px) {
+  .hero {
+    padding: 48px 20px;
+  }
+
+  .hero__inner {
+    grid-template-columns: 1fr;
+    gap: 48px;
+  }
+
+  /* smaller headline so it fits on a phone */
+  .hero__title {
+    font-size: clamp(44px, 11vw, 80px);
+  }
+}
+
+/* users who turn off animations in their OS settings get no transitions */
+@media (prefers-reduced-motion: reduce) {
+  .hero__button {
+    transition: none;
+  }
+}

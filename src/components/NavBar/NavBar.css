@@ -1,0 +1,202 @@
+@import url("https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&display=swap");
+
+.site-header {
+  /* tells the browser this element supports both light and dark */
+  color-scheme: light dark;
+  /* light-dark(a, b): picks a in light mode, b in dark mode (follows the OS setting) */
+  --bg: light-dark(#fbfbfa, #000);
+  --text: light-dark(#1d1d1f, #f5f5f7);
+  --link: light-dark(#6e6e73, #a1a1a6);
+  --hairline: light-dark(rgba(0, 0, 0, 0.06), rgba(255, 255, 255, 0.1));
+
+  position: relative;
+  z-index: 100;
+  font-family: "Geist", -apple-system, BlinkMacSystemFont, sans-serif;
+  color: var(--text);
+}
+
+/* a .dark class on a parent forces dark mode, even if the OS is set to light */
+.dark .site-header {
+  color-scheme: dark;
+}
+
+/* Background lives on a pseudo-element so backdrop-filter doesn't trap the fixed overlay */
+.site-header::before {
+  content: "";
+  position: absolute;
+  inset: 0; /* shorthand for top/right/bottom/left: 0 */
+  /* color-mix: 80% of --bg + 20% transparent = a see-through version of the bg color */
+  background: color-mix(in srgb, var(--bg) 80%, transparent);
+  /* backdrop-filter blurs whatever is behind the header (frosted glass); -webkit- is for Safari */
+  -webkit-backdrop-filter: saturate(180%) blur(20px);
+  backdrop-filter: saturate(180%) blur(20px);
+  border-bottom: 1px solid transparent;
+  transition: border-color 0.2s ease;
+}
+
+.site-header--sticky {
+  position: sticky; /* stays stuck to the top of the screen while scrolling */
+  top: 0;
+}
+
+.site-header.is-scrolled::before {
+  border-bottom-color: var(--hairline);
+}
+
+/* Layout */
+.site-header__nav {
+  position: relative; /* needed so the nav paints on top of ::before */
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 22px 64px;
+}
+
+.site-header__brand {
+  position: relative;
+  z-index: 2; /* stays above the mobile overlay */
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  color: var(--text);
+  text-decoration: none;
+}
+
+.site-header__logo {
+  display: flex;
+  align-items: flex-end;
+  width: 28px;
+  height: 28px;
+  padding: 0 0 3px 4px;
+  box-sizing: border-box; /* padding counts inside the 28px instead of adding to it */
+  border-radius: 7px;
+  background: var(--text);
+  color: var(--bg);
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: -0.06em;
+  line-height: 1;
+}
+
+.site-header__name {
+  font-size: 14px;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+}
+
+.site-header__links {
+  display: flex;
+  gap: 32px;
+}
+
+.site-header__link {
+  font-size: 14px;
+  line-height: 20px;
+  color: var(--link);
+  text-decoration: none;
+  transition: color 0.2s ease;
+}
+
+.site-header__link:hover,
+.site-header__link[aria-current="page"] {
+  color: var(--text);
+}
+
+/* Focus ring (shows for keyboard users, not mouse clicks) */
+.site-header a:focus-visible,
+.site-header button:focus-visible {
+  outline: 2px solid var(--text);
+  outline-offset: 4px;
+  border-radius: 6px;
+}
+
+/* Hamburger button: hidden on desktop */
+.site-header__menu-btn {
+  display: none;
+}
+
+@media (max-width: 799px) {
+  .site-header__nav {
+    padding: 16px 20px;
+  }
+
+  .site-header__menu-btn {
+    position: relative;
+    z-index: 2;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    gap: 6px;
+    width: 44px;
+    height: 44px;
+    margin-right: -12px; /* line edge sits on the 20px gutter */
+    padding: 0;
+    border: 0;
+    background: none;
+    color: var(--text);
+    cursor: pointer;
+  }
+
+  /* the two hamburger lines: ::before / ::after are fake child elements made in CSS,
+     so the button needs no <span>s in the JSX */
+  .site-header__menu-btn::before,
+  .site-header__menu-btn::after {
+    content: "";
+    width: 20px;
+    height: 1.5px;
+    background: currentColor; /* uses the button's text color */
+    transition: transform 0.25s ease;
+  }
+
+  /* when open, the two lines move to the middle and rotate into an X */
+  .is-open .site-header__menu-btn::before {
+    transform: translateY(3.75px) rotate(45deg);
+  }
+
+  .is-open .site-header__menu-btn::after {
+    transform: translateY(-3.75px) rotate(-45deg);
+  }
+
+  /* the same links list becomes a fullscreen overlay on mobile */
+  .site-header__links {
+    position: fixed;
+    inset: 0;
+    z-index: 1; /* under the logo and X button (z-index 2) */
+    flex-direction: column;
+    gap: 20px;
+    padding: 104px 20px 40px;
+    background: var(--bg);
+    /* closed state: invisible, and visibility:hidden also blocks clicks + keyboard tabbing */
+    opacity: 0;
+    visibility: hidden;
+    transition: opacity 0.25s ease, visibility 0.25s;
+  }
+
+  .is-open .site-header__links {
+    opacity: 1;
+    visibility: visible;
+  }
+
+  .site-header__link {
+    align-self: flex-start;
+    font-size: 28px;
+    font-weight: 600;
+    line-height: 1.2;
+    letter-spacing: -0.02em;
+  }
+
+  /* :has() = "select body if it contains .is-open", so scrolling locks while the menu is open.
+     It's inside this media query, so it only applies on mobile. */
+  body:has(.is-open) {
+    overflow: hidden;
+  }
+}
+
+/* users who turn off animations in their OS settings get no transitions */
+@media (prefers-reduced-motion: reduce) {
+  .site-header *,
+  .site-header::before {
+    transition: none;
+  }
+}
